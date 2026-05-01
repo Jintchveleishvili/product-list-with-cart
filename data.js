@@ -101,7 +101,12 @@ const desserts = [
 ];
 
 const productHtml = document.querySelector(".Product");
-desserts.forEach((item) => {
+const filterBtn = document.querySelector(".filter_btn");
+const resetBtn=document.querySelector('.reset')
+
+function render(array){
+productHtml.innerHTML=''
+array.forEach((item) => {
   productHtml.innerHTML += ` <div class="card">
         <img src="${item.image.desktop}" alt="" />
         <div class="wrapper"><span class="category">${item.category}</span>
@@ -109,4 +114,16 @@ desserts.forEach((item) => {
         <span class="price">${item.price}</span>
         </div>
       </div>`;
-});
+})}
+render(desserts)
+filterBtn.addEventListener('click', ()=>{
+ 
+const filterArray=  desserts.filter ((desserts)=>{
+  return desserts.price<5
+
+})
+render(filterArray)
+})
+
+resetBtn.addEventListener('click', ()=>{render(desserts)})
+
